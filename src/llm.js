@@ -1,0 +1,46 @@
+import { systemPrompt, ticketMessage } from './prompt.js';
+import { ticketSchema, validateTicket } from './schema.js';
+
+export const ollamaUrl = 'http://127.0.0.1:11434';
+export const ollamaModel = process.env.OLLAMA_MODEL || 'qwen2.5:7b';
+
+export async function checkOllama() {
+  let response;
+  try {
+    response = await fetch(`${ollamaUrl}/api/tags`, { signal: AbortSignal.timeout(5000) });
+  } catch {
+    throw new Error('Không kết nối được Ollama. Hãy mở Ollama hoặc chạy ollama serve.');
+  }
+  if (!response.ok) throw new Error(`Ollama HTTP ${response.status}`);
+  const body = await response.json();
+  if (!body.models?.some(m => m.name === ollamaModel))
+    throw new Error(`Chưa có model ${ollamaModel}. Chạy ollama pull ${ollamaModel}.`);
+}
+
+export async function classifyTicket(raw) {
+  let response;
+  try {
+    response = await fetch(`${ollamaUrl}/api/chat`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      signal: AbortSignal.timeout(300000),
+      body: JSON.stringify({
+        model: ollamaModel,
+        stream: false,
+        format: ticketSchema,
+        options: { temperature: 0 },
+        messages: [
+          { role: 'system', content: systemPrompt + '\nJSON Schema: ' + JSON.stringify(ticketSchema) },
+          { role: 'user', content: ticketMessage(raw) }
+        ]
+      })
+    });
+  } catch {
+    throw new Error('Không kết nối được Ollama hoặc đã hết thời gian chờ.');
+  }
+  if (!response.ok) throw new Error(`Ollama HTTP ${response.status}. Kiểm tra model ${ollamaModel}.`);
+  const body = await response.json();
+  if (!body.done || body.done_reason === 'length' || !body.message?.content)
+    throw new Error('Ollama không trả về ticket hoàn chỉnh');
+  return validateTicket(JSON.parse(body.message.content));
+}

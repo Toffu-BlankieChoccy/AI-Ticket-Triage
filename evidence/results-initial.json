@@ -1,0 +1,78 @@
+{
+  "run_at": "2026-12-25T16:48:15.008Z",
+  "provider": "ollama-local",
+  "model": "qwen2.5:3b",
+  "database": "data/demo.sqlite",
+  "results": [
+    {
+      "input": "Mình vừa bấm thanh toán bằng thẻ Visa thì app bị treo màn hình trắng, tiền đã bị trừ rồi mà đơn vẫn hiện chưa thanh toán!",
+      "create_status": 201,
+      "read_status": 200,
+      "record": {
+        "id": 1,
+        "title": "Ứng dụng bị treo màn hình trắng khi thanh toán thẻ Visa",
+        "priority": "P0",
+        "team": "billing",
+        "reproduction_steps": [
+          "Bấm thanh toán bằng thẻ Visa trong ứng dụng"
+        ],
+        "created_at": "2026-12-25T16:48:05.703Z"
+      }
+    },
+    {
+      "input": "Sau khi nhập đúng email và mật khẩu rồi bấm Đăng nhập, trang cứ quay mãi và không vào được tài khoản.",
+      "create_status": 201,
+      "read_status": 200,
+      "record": {
+        "id": 2,
+        "title": "Trang web quay lại khi đăng nhập",
+        "priority": "unknown",
+        "team": "ui",
+        "reproduction_steps": [
+          "Nhập đúng email và mật khẩu",
+          "Nhấn vào nút Đăng nhập"
+        ],
+        "created_at": "2026-12-25T16:48:06.519Z"
+      }
+    },
+    {
+      "input": "Mình dùng app mấy hôm nay, nhìn chung ổn. Có cái nút ở trang hồ sơ bị lệch sang phải một chút trên điện thoại, vẫn bấm lưu được.",
+      "create_status": 201,
+      "read_status": 200,
+      "record": {
+        "id": 3,
+        "title": "Nút hồ sơ bị lệch sang phải trên điện thoại",
+        "priority": "unknown",
+        "team": "ui",
+        "reproduction_steps": null,
+        "created_at": "2026-12-25T16:48:07.104Z"
+      }
+    },
+    {
+      "input": "Có lỗi, nhờ kiểm tra giúp mình với.",
+      "create_status": 201,
+      "read_status": 200,
+      "record": {
+        "id": 4,
+        "title": "Lỗi không rõ nguyên nhân",
+        "priority": "unknown",
+        "team": "other",
+        "reproduction_steps": null,
+        "created_at": "2026-12-25T16:48:14.395Z"
+      }
+    },
+    {
+      "input": "Khi mở mục hóa đơn và chọn tháng trước, hệ thống báo lỗi nên tôi không xem được hóa đơn. Tôi chưa bị trừ tiền thêm.",
+      "create_status": 201,
+      "read_status": 200,
+      "record": {
+        "id": 5,
+        "title": "Không xem được hóa đơn khi chọn tháng trước",
+        "priority": "P0",
+        "team": "billing",
+        "reproduction_steps": null,
+        "created_at": "2026-12-25T16:48:14.999Z"
+      }
+    }
+  ]
+}

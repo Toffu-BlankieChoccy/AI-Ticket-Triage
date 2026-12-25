@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-25T16:22:38.638Z",
+  "scope": "Local API and SQLite only; no LLM call",
+  "create_status": 201,
+  "read_status": 200,
+  "invalid_status": 422,
+  "database": "data/api-check.sqlite",
+  "record": {
+    "id": 1,
+    "title": "Không mở được hóa đơn",
+    "priority": "P1",
+    "team": "billing",
+    "reproduction_steps": null,
+    "created_at": "2026-12-25T16:22:38.632Z"
+  }
+}

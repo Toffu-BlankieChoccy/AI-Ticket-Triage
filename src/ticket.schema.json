@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "unknown"
+      ]
+    },
+    "team": {
+      "type": "string",
+      "enum": [
+        "billing",
+        "auth",
+        "ui",
+        "other",
+        "unknown"
+      ]
+    },
+    "reproduction_steps": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "title",
+    "priority",
+    "team",
+    "reproduction_steps"
+  ]
+}
