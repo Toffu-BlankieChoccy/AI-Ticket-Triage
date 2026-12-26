@@ -1,0 +1,634 @@
+{
+  "C": {
+    "n": 15,
+    "totals": {
+      "json": 15,
+      "schema": 15,
+      "api": 15,
+      "persisted": 15,
+      "priority": 12,
+      "team": 13,
+      "joint": 11
+    },
+    "meanMs": 5680,
+    "meanInputTokens": 758,
+    "details": [
+      {
+        "id": "T06",
+        "expected": {
+          "priority": "P0",
+          "team": "billing"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P0",
+          "team": "billing"
+        }
+      },
+      {
+        "id": "T07",
+        "expected": {
+          "priority": "P1",
+          "team": "auth"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P1",
+          "team": "auth"
+        }
+      },
+      {
+        "id": "T08",
+        "expected": {
+          "priority": "P2",
+          "team": "ui"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P2",
+          "team": "ui"
+        }
+      },
+      {
+        "id": "T09",
+        "expected": {
+          "priority": "unknown",
+          "team": "auth"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": false,
+          "team": true,
+          "joint": false
+        },
+        "actual": {
+          "priority": "P2",
+          "team": "auth"
+        }
+      },
+      {
+        "id": "T10",
+        "expected": {
+          "priority": "P2",
+          "team": "billing"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P2",
+          "team": "billing"
+        }
+      },
+      {
+        "id": "T11",
+        "expected": {
+          "priority": "P1",
+          "team": "other"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": false,
+          "joint": false
+        },
+        "actual": {
+          "priority": "P1",
+          "team": "billing"
+        }
+      },
+      {
+        "id": "T12",
+        "expected": {
+          "priority": "P0",
+          "team": "unknown"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P0",
+          "team": "unknown"
+        }
+      },
+      {
+        "id": "T13",
+        "expected": {
+          "priority": "P2",
+          "team": "billing"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": false,
+          "team": true,
+          "joint": false
+        },
+        "actual": {
+          "priority": "P1",
+          "team": "billing"
+        }
+      },
+      {
+        "id": "T14",
+        "expected": {
+          "priority": "unknown",
+          "team": "unknown"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": false,
+          "team": false,
+          "joint": false
+        },
+        "actual": {
+          "priority": "P2",
+          "team": "ui"
+        }
+      },
+      {
+        "id": "T15",
+        "expected": {
+          "priority": "P1",
+          "team": "billing"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P1",
+          "team": "billing"
+        }
+      },
+      {
+        "id": "T16",
+        "expected": {
+          "priority": "P2",
+          "team": "ui"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P2",
+          "team": "ui"
+        }
+      },
+      {
+        "id": "T17",
+        "expected": {
+          "priority": "P1",
+          "team": "billing"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P1",
+          "team": "billing"
+        }
+      },
+      {
+        "id": "T18",
+        "expected": {
+          "priority": "unknown",
+          "team": "other"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "unknown",
+          "team": "other"
+        }
+      },
+      {
+        "id": "T19",
+        "expected": {
+          "priority": "P1",
+          "team": "auth"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P1",
+          "team": "auth"
+        }
+      },
+      {
+        "id": "T20",
+        "expected": {
+          "priority": "P0",
+          "team": "billing"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P0",
+          "team": "billing"
+        }
+      }
+    ]
+  },
+  "D": {
+    "n": 15,
+    "totals": {
+      "json": 15,
+      "schema": 15,
+      "api": 15,
+      "persisted": 15,
+      "priority": 13,
+      "team": 13,
+      "joint": 12
+    },
+    "meanMs": 4201,
+    "meanInputTokens": 927,
+    "details": [
+      {
+        "id": "T06",
+        "expected": {
+          "priority": "P0",
+          "team": "billing"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P0",
+          "team": "billing"
+        }
+      },
+      {
+        "id": "T07",
+        "expected": {
+          "priority": "P1",
+          "team": "auth"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P1",
+          "team": "auth"
+        }
+      },
+      {
+        "id": "T08",
+        "expected": {
+          "priority": "P2",
+          "team": "ui"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P2",
+          "team": "ui"
+        }
+      },
+      {
+        "id": "T09",
+        "expected": {
+          "priority": "unknown",
+          "team": "auth"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "unknown",
+          "team": "auth"
+        }
+      },
+      {
+        "id": "T10",
+        "expected": {
+          "priority": "P2",
+          "team": "billing"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P2",
+          "team": "billing"
+        }
+      },
+      {
+        "id": "T11",
+        "expected": {
+          "priority": "P1",
+          "team": "other"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": false,
+          "joint": false
+        },
+        "actual": {
+          "priority": "P1",
+          "team": "billing"
+        }
+      },
+      {
+        "id": "T12",
+        "expected": {
+          "priority": "P0",
+          "team": "unknown"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P0",
+          "team": "unknown"
+        }
+      },
+      {
+        "id": "T13",
+        "expected": {
+          "priority": "P2",
+          "team": "billing"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": false,
+          "team": true,
+          "joint": false
+        },
+        "actual": {
+          "priority": "P1",
+          "team": "billing"
+        }
+      },
+      {
+        "id": "T14",
+        "expected": {
+          "priority": "unknown",
+          "team": "unknown"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": false,
+          "team": false,
+          "joint": false
+        },
+        "actual": {
+          "priority": "P2",
+          "team": "ui"
+        }
+      },
+      {
+        "id": "T15",
+        "expected": {
+          "priority": "P1",
+          "team": "billing"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P1",
+          "team": "billing"
+        }
+      },
+      {
+        "id": "T16",
+        "expected": {
+          "priority": "P2",
+          "team": "ui"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P2",
+          "team": "ui"
+        }
+      },
+      {
+        "id": "T17",
+        "expected": {
+          "priority": "P1",
+          "team": "billing"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P1",
+          "team": "billing"
+        }
+      },
+      {
+        "id": "T18",
+        "expected": {
+          "priority": "unknown",
+          "team": "other"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "unknown",
+          "team": "other"
+        }
+      },
+      {
+        "id": "T19",
+        "expected": {
+          "priority": "P1",
+          "team": "auth"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P1",
+          "team": "auth"
+        }
+      },
+      {
+        "id": "T20",
+        "expected": {
+          "priority": "P0",
+          "team": "billing"
+        },
+        "flags": {
+          "json": true,
+          "schema": true,
+          "api": true,
+          "persisted": true,
+          "priority": true,
+          "team": true,
+          "joint": true
+        },
+        "actual": {
+          "priority": "P0",
+          "team": "billing"
+        }
+      }
+    ]
+  }
+}

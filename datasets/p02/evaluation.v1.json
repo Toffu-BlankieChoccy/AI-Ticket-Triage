@@ -1,0 +1,137 @@
+[
+  {
+    "id": "T06",
+    "input": "Mình thanh toán đúng một lần cho đơn DH81 nhưng sao kê đã ghi nợ hai lần. Tiền bị trừ dư vẫn chưa được hoàn.",
+    "expected": {
+      "priority": "P0",
+      "team": "billing"
+    },
+    "reason": "Đã bị trừ tiền dư cho cùng một đơn."
+  },
+  {
+    "id": "T07",
+    "input": "Sau khi đổi điện thoại, tôi đăng nhập bằng mã PIN thì bị báo thiết bị không hợp lệ. Tôi không vào được tài khoản.",
+    "expected": {
+      "priority": "P1",
+      "team": "auth"
+    },
+    "reason": "Một khách hàng bị chặn đăng nhập."
+  },
+  {
+    "id": "T08",
+    "input": "Ở trang theo dõi đơn, hai dòng địa chỉ bị sát nhau. Tôi vẫn đọc đủ và tra cứu đơn bình thường.",
+    "expected": {
+      "priority": "P2",
+      "team": "ui"
+    },
+    "reason": "Lỗi trình bày, không chặn thao tác."
+  },
+  {
+    "id": "T09",
+    "input": "Mình đổi mật khẩu hôm qua. Hôm nay phần đổi mật khẩu có gì đó lạ, nhờ bạn kiểm tra giúp.",
+    "expected": {
+      "priority": "unknown",
+      "team": "auth"
+    },
+    "reason": "Biết chức năng liên quan, chưa biết mức ảnh hưởng."
+  },
+  {
+    "id": "T10",
+    "input": "Phiếu mua hàng ghi 19.999.999 đồng. Tôi mở được hóa đơn đúng số tiền đó nhưng tải về thì cứ báo lỗi.",
+    "expected": {
+      "priority": "P2",
+      "team": "billing"
+    },
+    "reason": "Giá trị hóa đơn thấp hơn ngưỡng 1 đồng."
+  },
+  {
+    "id": "T11",
+    "input": "Kho đã đóng gói xong mà hệ thống không cho tạo vận đơn. Tất cả đơn của kho mình đều đang chờ, không gửi đi được.",
+    "expected": {
+      "priority": "P1",
+      "team": "other"
+    },
+    "reason": "Tạo vận đơn bị chặn. Nghiệp vụ vận chuyển nằm ngoài ba team chuyên biệt."
+  },
+  {
+    "id": "T12",
+    "input": "Thông báo từ bộ phận vận hành xác nhận toàn bộ dịch vụ đã ngừng hoạt động với tất cả người dùng. Chưa xác định được thành phần nào gây lỗi.",
+    "expected": {
+      "priority": "P0",
+      "team": "unknown"
+    },
+    "reason": "Đã xác nhận ngừng toàn dịch vụ, chưa xác định domain cụ thể."
+  },
+  {
+    "id": "T13",
+    "input": "Tôi cần lưu hóa đơn trị giá đúng 20 triệu đồng. Xem online vẫn được nhưng bấm tải bản PDF thì không có tệp nào được lưu.",
+    "expected": {
+      "priority": "P2",
+      "team": "billing"
+    },
+    "reason": "Đúng 20 triệu, chưa vượt ngưỡng."
+  },
+  {
+    "id": "T14",
+    "input": "Từ sáng nay cứ thỉnh thoảng lại hiện thông báo “Có sự cố”. Tôi không nhớ lúc đó đang ở màn hình nào hay có thao tác nào bị gián đoạn.",
+    "expected": {
+      "priority": "unknown",
+      "team": "unknown"
+    },
+    "reason": "Chưa rõ chức năng và mức ảnh hưởng."
+  },
+  {
+    "id": "T15",
+    "input": "Tôi chọn chuyển khoản để trả tiền đơn hàng nhưng hệ thống từ chối mọi lần thử. Chưa có khoản nào bị trừ, tôi vẫn không thanh toán được.",
+    "expected": {
+      "priority": "P1",
+      "team": "billing"
+    },
+    "reason": "Không thể thanh toán. Câu phủ định loại trừ bằng chứng bị trừ tiền."
+  },
+  {
+    "id": "T16",
+    "input": "Trong lịch sử giao dịch, ký hiệu đồng bị lệch xuống dưới một dòng. Số tiền vẫn đúng, tôi vẫn xem và lọc được giao dịch.",
+    "expected": {
+      "priority": "P2",
+      "team": "ui"
+    },
+    "reason": "Chỉ lỗi căn chỉnh, không sai số tiền hay chặn chức năng."
+  },
+  {
+    "id": "T17",
+    "input": "Hóa đơn HD72 có tổng tiền 20.000.001 VND. Mình thử tải cả trên điện thoại và máy tính mà đều không được.",
+    "expected": {
+      "priority": "P1",
+      "team": "billing"
+    },
+    "reason": "Giá trị hóa đơn vượt ngưỡng 1 đồng."
+  },
+  {
+    "id": "T18",
+    "input": "Đơn vị vận chuyển vừa báo có trục trặc ở chức năng hẹn ngày giao lại. Mình chưa biết các lịch đã hẹn có bị ảnh hưởng không.",
+    "expected": {
+      "priority": "unknown",
+      "team": "other"
+    },
+    "reason": "Domain giao vận đã rõ, chưa biết thao tác nào bị chặn."
+  },
+  {
+    "id": "T19",
+    "input": "Tôi vào mục Bảo mật, chọn Khôi phục mật khẩu rồi nhập mã xác nhận còn hạn. Hệ thống cứ báo mã hết hạn nên tôi không thể đặt lại mật khẩu.",
+    "expected": {
+      "priority": "P1",
+      "team": "auth"
+    },
+    "reason": "Luồng khôi phục mật khẩu bị chặn."
+  },
+  {
+    "id": "T20",
+    "input": "Giá gói tháng trên biên nhận là 350.000 đồng, nhưng ví đã bị trừ 530.000 đồng. Mình mất thêm 180.000 đồng so với số tiền đã xác nhận.",
+    "expected": {
+      "priority": "P0",
+      "team": "billing"
+    },
+    "reason": "Khách xác nhận bị trừ vượt số tiền đã đồng ý. Đây là lỗi thu tiền, không phải lỗi tải hóa đơn."
+  }
+]

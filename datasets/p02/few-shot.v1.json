@@ -1,0 +1,60 @@
+[
+  {
+    "id": "T01",
+    "input": "Tôi đã tắt gia hạn tự động từ tháng trước nhưng hôm nay ví vẫn bị trừ phí gia hạn. Tôi đã kiểm tra và tiền thực sự bị trừ.",
+    "output": {
+      "title": "Ví bị trừ phí gia hạn dù đã tắt gia hạn tự động",
+      "priority": "P0",
+      "team": "billing",
+      "reproduction_steps": null
+    }
+  },
+  {
+    "id": "T02",
+    "input": "Tôi mở phần Tài khoản, chọn Liên kết email rồi nhấn Gửi thư xác thực. Không có thư nào tới nên tôi không thể hoàn tất xác thực email.",
+    "output": {
+      "title": "Không nhận được thư xác thực để liên kết email",
+      "priority": "P1",
+      "team": "auth",
+      "reproduction_steps": [
+        "Mở phần Tài khoản",
+        "Chọn Liên kết email",
+        "Nhấn Gửi thư xác thực"
+      ]
+    }
+  },
+  {
+    "id": "T03",
+    "input": "Chữ trên nút thêm vào giỏ bị mất dấu tiếng Việt. Bấm nút vẫn thêm hàng như bình thường.",
+    "output": {
+      "title": "Nút thêm vào giỏ hiển thị chữ thiếu dấu tiếng Việt",
+      "priority": "P2",
+      "team": "ui",
+      "reproduction_steps": null
+    }
+  },
+  {
+    "id": "T04",
+    "input": "Nhờ kiểm tra giúp phần hoàn tiền của tôi, tôi chưa rõ có vấn đề gì.",
+    "output": {
+      "title": "Khách hàng yêu cầu kiểm tra phần hoàn tiền",
+      "priority": "unknown",
+      "team": "billing",
+      "reproduction_steps": null
+    }
+  },
+  {
+    "id": "T05",
+    "input": "Mình vào mục Chứng từ, chọn hóa đơn 32tr rồi bấm Tải xuống. Hệ thống báo không tạo được tệp.",
+    "output": {
+      "title": "Không tải được hóa đơn 32 triệu đồng",
+      "priority": "P1",
+      "team": "billing",
+      "reproduction_steps": [
+        "Vào mục Chứng từ",
+        "Chọn hóa đơn 32tr",
+        "Bấm Tải xuống"
+      ]
+    }
+  }
+]

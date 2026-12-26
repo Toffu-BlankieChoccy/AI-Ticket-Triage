@@ -21,7 +21,7 @@ async function readJson(req) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
 
-export function createApp(db) {
+export function createApp(db, classify = classifyTicket) {
   const server = createServer(async (req, res) => {
     const path = new URL(req.url, 'http://localhost').pathname;
     if (req.method === 'GET' && path === '/logs') return send(res, 200, db.list());
@@ -45,7 +45,7 @@ export function createApp(db) {
         Object.keys(body).some(k => k !== 'text'))
       return send(res, 422, { error: 'Expected only text, 1–10000 characters' });
     let ticket;
-    try { ticket = await classifyTicket(body.text); }
+    try { ticket = await classify(body.text); }
     catch (error) { return send(res, 502, { error: error.message }); }
     try {
       // Fixed loopback destination. The ticket cannot choose a URL or action.

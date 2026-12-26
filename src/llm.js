@@ -13,11 +13,13 @@ export async function checkOllama() {
   }
   if (!response.ok) throw new Error(`Ollama HTTP ${response.status}`);
   const body = await response.json();
-  if (!body.models?.some(m => m.name === ollamaModel))
+  const model = body.models?.find(m => m.name === ollamaModel);
+  if (!model)
     throw new Error(`Chưa có model ${ollamaModel}. Chạy ollama pull ${ollamaModel}.`);
+  return model.digest;
 }
 
-export async function classifyTicket(raw) {
+export async function classifyTicket(raw, prompt = systemPrompt, observe) {
   let response;
   try {
     response = await fetch(`${ollamaUrl}/api/chat`, {
@@ -30,7 +32,7 @@ export async function classifyTicket(raw) {
         format: ticketSchema,
         options: { temperature: 0 },
         messages: [
-          { role: 'system', content: systemPrompt + '\nJSON Schema: ' + JSON.stringify(ticketSchema) },
+          { role: 'system', content: prompt + '\nJSON Schema: ' + JSON.stringify(ticketSchema) },
           { role: 'user', content: ticketMessage(raw) }
         ]
       })
@@ -40,6 +42,7 @@ export async function classifyTicket(raw) {
   }
   if (!response.ok) throw new Error(`Ollama HTTP ${response.status}. Kiểm tra model ${ollamaModel}.`);
   const body = await response.json();
+  observe?.(body);
   if (!body.done || body.done_reason === 'length' || !body.message?.content)
     throw new Error('Ollama không trả về ticket hoàn chỉnh');
   return validateTicket(JSON.parse(body.message.content));

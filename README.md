@@ -1,6 +1,32 @@
-# P01 — Phân loại ticket với Ollama
+# AI Ticket Triage
 
-Mini app nhận báo lỗi tiếng Việt, dùng LLM chạy trên máy để phân loại, kiểm tra JSON và lưu ticket vào SQLite qua API tạo log.
+Mini app phân loại báo lỗi tiếng Việt bằng Ollama, kiểm tra JSON và lưu ticket qua HTTP API vào SQLite. P01 xây dựng luồng xử lý. P02 đo độ chính xác của các phiên bản prompt trên cùng luồng.
+
+**[Kiến thức và tiến độ theo roadmap](KNOWLEDGE.md)** · [Hướng dẫn P01](P01_LEARNING_GUIDE.md) · [Hướng dẫn P02](P02_LEARNING_GUIDE.md)
+
+## Báo cáo thực nghiệm
+
+| Bài | Kết quả | Bằng chứng |
+|---|---|---|
+| P01 · Instruction & context design | 5/5 ticket tạo và đọc lại thành công | [Kết quả](evidence/results.json) · [Kiểm tra API](evidence/api-check.json) |
+| P02 · Zero-shot và Few-shot | Đúng cả priority và team ở 11/15 và 10/15 ticket | [Báo cáo A/B](evidence/p02/2026-12-26T08-07-52-631Z/report.md) |
+| P02 · Ảnh hưởng của ví dụ T05 | Bỏ T05 đạt 11/15. Thêm mẫu đối chiếu đạt 12/15 | [Báo cáo C/D](evidence/p02/2026-12-26T08-29-34-480Z/report.md) · [So sánh A–D](evidence/p02/2026-12-26T08-29-34-480Z/comparison.md) |
+
+Mỗi phiên bản chạy một lượt trên 15 ticket. C và D được thiết kế sau khi xem A/B. Điểm D cao nhất trên tập này, nhưng chỉ A phân loại đúng cả ba ca quanh ngưỡng 20 triệu đồng.
+
+## P02 — So sánh Zero-shot và Few-shot trên P01
+
+Sau khi cài Node.js 24 và Ollama như bên dưới, chạy từng lệnh từ thư mục gốc. Runner tự mở server và kiểm tra [dữ liệu v1](datasets/p02/REVIEW.md).
+
+```powershell
+npm test
+npm run p02
+node scripts/evaluate-p02.js --ablation
+```
+
+Hai lệnh thực nghiệm lần lượt chạy A/B và C/D, mỗi lệnh 30 lượt inference. Kết quả nằm trong thư mục mới dưới `evidence/p02/`. Repo lưu cấu hình, phản hồi gốc, điểm và báo cáo. SQLite của P02 được tạo cục bộ khi chạy. Lệnh kiểm tra SQLite trong hướng dẫn cần DB tương ứng với từng lượt.
+
+## P01 — Phân loại ticket với Ollama
 
 ## Ollama là gì?
 
