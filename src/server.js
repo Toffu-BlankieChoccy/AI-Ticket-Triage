@@ -45,14 +45,14 @@ export function createApp(db, classify = classifyTicket) {
         Object.keys(body).some(k => k !== 'text'))
       return send(res, 422, { error: 'Expected only text, 1–10000 characters' });
     let ticket;
-    try { ticket = await classify(body.text); }
+    try { ticket = validateTicket(await classify(body.text)); }
     catch (error) { return send(res, 502, { error: error.message }); }
     try {
       // Fixed loopback destination. The ticket cannot choose a URL or action.
       const port = server.address().port;
       const response = await fetch(`http://127.0.0.1:${port}/logs`, {
         method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(ticket),
-        signal: AbortSignal.timeout(10000)
+        redirect: 'error', signal: AbortSignal.timeout(10000)
       });
       if (!response.ok) return send(res, 502, { error: 'Create log API failed' });
       return send(res, 201, await response.json());

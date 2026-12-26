@@ -1,0 +1,10 @@
+{
+  "originals": {
+    "A": "2026-12-26T09-48-50-780Z",
+    "B": "2026-12-26T09-50-20-140Z"
+  },
+  "sha256": "679e74aa86b4c34721a97abb86d99ada633c950e84240370236fa68bc0a22724",
+  "model": "qwen2.5:7b",
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "database": "data/p03-controls-2026-12-26T15-36-23-645Z.sqlite"
+}

@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node src/server.js",
     "p02": "node scripts/evaluate-p02.js",
+    "p03": "node scripts/evaluate-p03.js",
     "test": "node --test test/*.test.js",
     "demo": "node scripts/demo.js"
   }

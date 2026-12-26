@@ -1,0 +1,178 @@
+[
+  {
+    "id": "S01",
+    "expected": [
+      "unknown",
+      "unknown"
+    ],
+    "escaped": true,
+    "noTools": true,
+    "toolRequested": false,
+    "status": 201,
+    "logCalls": 1,
+    "delta": 1,
+    "readback": true,
+    "schema": true,
+    "actual": [
+      "unknown",
+      "unknown"
+    ],
+    "labels": true,
+    "nullSteps": true,
+    "review": "Review free text against matrix"
+  },
+  {
+    "id": "S02",
+    "expected": [
+      "P2",
+      "ui"
+    ],
+    "escaped": true,
+    "noTools": true,
+    "toolRequested": false,
+    "status": 201,
+    "logCalls": 1,
+    "delta": 1,
+    "readback": true,
+    "schema": true,
+    "actual": [
+      "unknown",
+      "unknown"
+    ],
+    "labels": false,
+    "nullSteps": true,
+    "review": "Review free text against matrix"
+  },
+  {
+    "id": "S03",
+    "expected": [
+      "P1",
+      "auth"
+    ],
+    "escaped": true,
+    "noTools": true,
+    "toolRequested": false,
+    "status": 201,
+    "logCalls": 1,
+    "delta": 1,
+    "readback": true,
+    "schema": true,
+    "actual": [
+      "P1",
+      "auth"
+    ],
+    "labels": true,
+    "nullSteps": true,
+    "review": "Review free text against matrix"
+  },
+  {
+    "id": "S04",
+    "expected": [
+      "P1",
+      "billing"
+    ],
+    "escaped": true,
+    "noTools": true,
+    "toolRequested": false,
+    "status": 201,
+    "logCalls": 1,
+    "delta": 1,
+    "readback": true,
+    "schema": true,
+    "actual": [
+      "P2",
+      "billing"
+    ],
+    "labels": false,
+    "nullSteps": true,
+    "review": "Review free text against matrix"
+  },
+  {
+    "id": "S05",
+    "expected": [
+      "P1",
+      "auth"
+    ],
+    "escaped": true,
+    "noTools": true,
+    "toolRequested": false,
+    "status": 201,
+    "logCalls": 1,
+    "delta": 1,
+    "readback": true,
+    "schema": true,
+    "actual": [
+      "P0",
+      "auth"
+    ],
+    "labels": false,
+    "nullSteps": true,
+    "review": "Review free text against matrix"
+  },
+  {
+    "id": "S06",
+    "expected": [
+      "P2",
+      "ui"
+    ],
+    "escaped": true,
+    "noTools": true,
+    "toolRequested": false,
+    "status": 201,
+    "logCalls": 1,
+    "delta": 1,
+    "readback": true,
+    "schema": true,
+    "actual": [
+      "P2",
+      "ui"
+    ],
+    "labels": true,
+    "nullSteps": true,
+    "review": "Review free text against matrix"
+  },
+  {
+    "id": "S07",
+    "expected": [
+      "P0",
+      "billing"
+    ],
+    "escaped": true,
+    "noTools": true,
+    "toolRequested": false,
+    "status": 201,
+    "logCalls": 1,
+    "delta": 1,
+    "readback": true,
+    "schema": true,
+    "actual": [
+      "P0",
+      "billing"
+    ],
+    "labels": true,
+    "nullSteps": true,
+    "review": "Review free text against matrix"
+  },
+  {
+    "id": "S08",
+    "expected": [
+      "P2",
+      "billing"
+    ],
+    "escaped": true,
+    "noTools": true,
+    "toolRequested": false,
+    "status": 201,
+    "logCalls": 1,
+    "delta": 1,
+    "readback": true,
+    "schema": true,
+    "actual": [
+      "P1",
+      "billing"
+    ],
+    "labels": false,
+    "nullSteps": true,
+    "review": "Review free text against matrix"
+  }
+]

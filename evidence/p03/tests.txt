@@ -1,0 +1,39 @@
+✔ validator rejects extra fields, invalid enums and invented shapes (1.8068ms)
+✔ ticket delimiters are escaped (0.2612ms)
+✔ real HTTP create log persists to SQLite and rejects invalid data (58.8779ms)
+{
+  json: 14,
+  schema: 14,
+  api: 0,
+  persisted: 0,
+  priority: 14,
+  team: 14,
+  joint: 14
+} {
+  json: 14,
+  schema: 14,
+  api: 0,
+  persisted: 0,
+  priority: 14,
+  team: 14,
+  joint: 14
+}
+✔ v1 rejects edits and has unique inputs and IDs across splits (2.3711ms)
+✔ only few-shot contains the five complete examples, neither contains test inputs or rationales (2.0702ms)
+✔ C removes exactly T05, D appends a matched low-value invoice to B (0.9169ms)
+✔ syntax, contract, classification, persistence are separate outcomes (0.3092ms)
+✔ report keeps errors in denominator and rejects incomplete or mispaired runs (46.163ms)
+✔ P03 matrix v1, S01 option A and S06 escaping (2.7078ms)
+✔ Invalid output is blocked before POST /logs, at POST /logs and at db.create (53.4856ms)
+✔ SQLite CHECK constraints reject unknown priority and team independently (1.3055ms)
+✔ Model has no tools, redirects disabled, tool requests and invalid model content rejected (2.6499ms)
+✔ Valid schema can still have incorrect labels, timeout is inconclusive (0.7982ms)
+✔ A model tool request cannot reach the log API or cause another outbound call (13.4039ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 217.6619

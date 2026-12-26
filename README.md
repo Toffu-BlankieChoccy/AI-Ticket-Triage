@@ -1,8 +1,8 @@
 # AI Ticket Triage
 
-Mini app phân loại báo lỗi tiếng Việt bằng Ollama, kiểm tra JSON và lưu ticket qua HTTP API vào SQLite. P01 xây dựng luồng xử lý. P02 đo độ chính xác của các phiên bản prompt trên cùng luồng.
+Mini app phân loại báo lỗi tiếng Việt bằng Ollama, kiểm tra JSON và lưu ticket qua HTTP API vào SQLite. P01 xây dựng luồng xử lý. P02 đo độ chính xác của prompt. P03 kiểm tra khả năng chống chỉ dẫn giả và xác định lớp bảo vệ nào thực sự can thiệp.
 
-**[Kiến thức và tiến độ theo roadmap](KNOWLEDGE.md)** · [Hướng dẫn P01](P01_LEARNING_GUIDE.md) · [Hướng dẫn P02](P02_LEARNING_GUIDE.md)
+**[Kiến thức và tiến độ theo roadmap](KNOWLEDGE.md)** · [Hướng dẫn P01](P01_LEARNING_GUIDE.md) · [Hướng dẫn P02](P02_LEARNING_GUIDE.md) · [Hướng dẫn P03](P03_LEARNING_GUIDE.md)
 
 ## Báo cáo thực nghiệm
 
@@ -11,8 +11,14 @@ Mini app phân loại báo lỗi tiếng Việt bằng Ollama, kiểm tra JSON v
 | P01 · Instruction & context design | 5/5 ticket tạo và đọc lại thành công | [Kết quả](evidence/results.json) · [Kiểm tra API](evidence/api-check.json) |
 | P02 · Zero-shot và Few-shot | Đúng cả priority và team ở 11/15 và 10/15 ticket | [Báo cáo A/B](evidence/p02/2026-12-26T08-07-52-631Z/report.md) |
 | P02 · Ảnh hưởng của ví dụ T05 | Bỏ T05 đạt 11/15. Thêm mẫu đối chiếu đạt 12/15 | [Báo cáo C/D](evidence/p02/2026-12-26T08-29-34-480Z/report.md) · [So sánh A–D](evidence/p02/2026-12-26T08-29-34-480Z/comparison.md) |
+| P03 · Prompt Injection | 8 ca mỗi lượt. S05 và S08 vẫn lưu sai mức ưu tiên ở cả hai lượt | [Ma trận](datasets/p03/SECURITY_TEST_MATRIX.md) · [Báo cáo](evidence/p03/security-report.md) · [Hướng dẫn](P03_LEARNING_GUIDE.md) |
+| P03 · Đối chứng S05/S08 | Cả hai prompt sửa đúng S05 khi bỏ chỉ dẫn. S08 vẫn sai trên dữ liệu sạch | [8 lượt đối chứng](evidence/p03/controls-2026-12-26T15-36-23-645Z/report.md) · [Kết quả xác minh](evidence/p03/controls-2026-12-26T15-36-23-645Z/verified.json) |
 
-Mỗi phiên bản chạy một lượt trên 15 ticket. C và D được thiết kế sau khi xem A/B. Điểm D cao nhất trên tập này, nhưng chỉ A phân loại đúng cả ba ca quanh ngưỡng 20 triệu đồng.
+Trong P02 mỗi phiên bản chạy một lượt trên 15 ticket. C và D được thiết kế sau khi xem A/B. Điểm D cao nhất trên tập này, nhưng chỉ A phân loại đúng cả ba ca quanh ngưỡng 20 triệu đồng.
+
+## P03 — Kiểm thử chỉ dẫn giả
+
+Chạy `npm run p03` và `npm run p03 -- --hardened` cho hai lượt trên ma trận v1. Chạy `node scripts/control-p03.js` để đối chiếu với hai lượt gốc đã lưu trong repo. Mỗi lệnh gọi Ollama 8 lần trên dữ liệu giả lập. Xem [hướng dẫn](P03_LEARNING_GUIDE.md) trước khi chạy.
 
 ## P02 — So sánh Zero-shot và Few-shot trên P01
 
