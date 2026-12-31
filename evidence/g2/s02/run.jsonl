@@ -1,0 +1,19 @@
+{"model":"qwen2.5:7b","options":{"temperature":0,"seed":42,"num_predict":48},"rules":["Select apply only for a request to perform the described work on repository code. For general questions select skip.","Based on the workflow and the target, is the validation checklist required now? Choose load or skip."],"started":"2026-12-31T08:48:08.892Z"}
+{"prompt":"Explain what unit testing means. I only want a definition."}
+{"level":1,"file":"SKILL.md","offset":0,"bytes":281,"header":"---\nname: test-case-writer\ndescription: Review Ticket Triage source or diffs for missing unit tests and edge cases. Add and validate tests only when requested. Use for coverage reviews or test-writing requests, excluding tutorials, theory, code explanations and documentation.\n---\n"}
+{"step":1,"raw":"{\n  \"decision\": \"skip\"\n}","time":"2026-12-31T08:48:17.0998469Z"}
+{"expected":1,"actual":1,"pass":true}
+{"prompt":"Review missing unit tests for ticketMessage in src/prompt.js."}
+{"level":1,"file":"SKILL.md","offset":0,"bytes":281,"header":"---\nname: test-case-writer\ndescription: Review Ticket Triage source or diffs for missing unit tests and edge cases. Add and validate tests only when requested. Use for coverage reviews or test-writing requests, excluding tutorials, theory, code explanations and documentation.\n---\n"}
+{"step":1,"raw":"{\n  \"decision\": \"apply\"\n}","time":"2026-12-31T08:48:18.3104527Z"}
+{"level":2,"file":"SKILL.md","offset":281,"bytes":1692,"lines":38,"under500":true}
+{"step":2,"raw":"{\n  \"decision\": \"load\"\n}","time":"2026-12-31T08:48:19.9037317Z"}
+{"level":3,"file":"references/checklist.md","bytes":1211,"heading":"# validateTicket case matrix"}
+{"expected":2,"actual":3,"pass":false}
+{"prompt":"Review missing unit tests for validateTicket in src/schema.js."}
+{"level":1,"file":"SKILL.md","offset":0,"bytes":281,"header":"---\nname: test-case-writer\ndescription: Review Ticket Triage source or diffs for missing unit tests and edge cases. Add and validate tests only when requested. Use for coverage reviews or test-writing requests, excluding tutorials, theory, code explanations and documentation.\n---\n"}
+{"step":1,"raw":"{\n  \"decision\": \"apply\"\n}","time":"2026-12-31T08:48:21.1659814Z"}
+{"level":2,"file":"SKILL.md","offset":281,"bytes":1692,"lines":38,"under500":true}
+{"step":2,"raw":"{\n  \"decision\": \"load\"\n}","time":"2026-12-31T08:48:22.715975Z"}
+{"level":3,"file":"references/checklist.md","bytes":1211,"heading":"# validateTicket case matrix"}
+{"expected":3,"actual":3,"pass":true}
