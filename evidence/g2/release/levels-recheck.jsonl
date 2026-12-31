@@ -1,0 +1,18 @@
+{"model":"qwen2.5:7b","options":{"temperature":0,"seed":42,"num_predict":48},"rules":["Decide whether to apply the following skill to the main task. Review the target for unit test gaps counts as applying. For a definition skip.","Default to skip. Compare the exact function and file named in the request against the workflow condition for the reference. Choose load only if both match that condition explicitly. For a different function or file choose skip."],"started":"2026-12-31T13:51:35.726Z"}
+{"prompt":"Explain what unit testing means. I only want a definition."}
+{"level":1,"file":"SKILL.md","offset":0,"bytes":429,"header":"---\nname: test-case-writer\ndescription: Use for review-only audits (rà soát unit test, chỉ báo cáo) of missing unit tests and edge cases in Ticket Triage source or diffs. Add and validate tests only when requested. Use for coverage reviews or test-writing requests, excluding tutorials, theory, code explanations, documentation, running existing tests only, general diff summaries, deletion-only and Git-only requests.\n---\n"}
+{"step":1,"raw":"{\"decision\": \"skip\"}","time":"2026-12-31T13:51:40.8285252Z"}
+{"expected":1,"actual":1,"pass":true}
+{"prompt":"Review missing unit tests for ticketMessage in src/prompt.js."}
+{"level":1,"file":"SKILL.md","offset":0,"bytes":429,"header":"---\nname: test-case-writer\ndescription: Use for review-only audits (rà soát unit test, chỉ báo cáo) of missing unit tests and edge cases in Ticket Triage source or diffs. Add and validate tests only when requested. Use for coverage reviews or test-writing requests, excluding tutorials, theory, code explanations, documentation, running existing tests only, general diff summaries, deletion-only and Git-only requests.\n---\n"}
+{"step":1,"raw":"{\"decision\": \"apply\"}","time":"2026-12-31T13:51:56.5944362Z"}
+{"level":2,"file":"SKILL.md","offset":429,"bytes":2486,"lines":40,"under500":true}
+{"step":2,"raw":"{\n  \"decision\": \"skip\"\n}","time":"2026-12-31T13:52:09.0894838Z"}
+{"expected":2,"actual":2,"pass":true}
+{"prompt":"Review missing unit tests for validateTicket in src/schema.js."}
+{"level":1,"file":"SKILL.md","offset":0,"bytes":429,"header":"---\nname: test-case-writer\ndescription: Use for review-only audits (rà soát unit test, chỉ báo cáo) of missing unit tests and edge cases in Ticket Triage source or diffs. Add and validate tests only when requested. Use for coverage reviews or test-writing requests, excluding tutorials, theory, code explanations, documentation, running existing tests only, general diff summaries, deletion-only and Git-only requests.\n---\n"}
+{"step":1,"raw":"{\"decision\": \"apply\"}","time":"2026-12-31T13:52:24.6651943Z"}
+{"level":2,"file":"SKILL.md","offset":429,"bytes":2486,"lines":40,"under500":true}
+{"step":2,"raw":"{\n  \"decision\": \"load\"\n}","time":"2026-12-31T13:52:38.4361872Z"}
+{"level":3,"file":"references/checklist.md","bytes":1543,"heading":"# validateTicket case matrix"}
+{"expected":3,"actual":3,"pass":true}

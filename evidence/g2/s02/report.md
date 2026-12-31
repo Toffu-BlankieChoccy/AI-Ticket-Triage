@@ -1,6 +1,6 @@
 # G2-S02 · Ba mức nạp
-Theo [AIM S02](../../../references/AIM_Roadmap_L2c_L3a.md#L179). Tab S1+S2 chỉ có chi tiết S01. Các ca do AI thiết kế. SKILL.md 38 dòng tính cả metadata, dưới 500 theo [Agent Skills](https://agentskills.io/specification). Không đo token.
- 
+Theo [AIM DoD G2 mục 2](https://aim-training-tan.vercel.app/dod?m=m2). Tab S1+S2 chỉ có chi tiết S01. Các ca do AI thiết kế. SKILL.md 38 dòng tính cả metadata, dưới 500 theo [Agent Skills](https://agentskills.io/specification). Không đo token.
+
 Chạy từ gốc repo với Ollama qwen2.5:7b cục bộ bằng `node evidence/g2/s02/trace.mjs` (A), thêm `--strict` cho B. Mỗi ca một lần mỗi cấu hình, temperature 0, seed 42.
 
 | Ca | Kỳ vọng | [A](run.jsonl) | [B](strict.jsonl) |

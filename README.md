@@ -1,5 +1,32 @@
 # AI Ticket Triage
 
+## G2 · Skill · Ticket Triage
+
+[Hướng dẫn học lại](G2_LEARNING_GUIDE.md) · [Kết luận và giới hạn](evidence/g2/release/report.md) · [Kết quả cả bộ test](evidence/g2/full-suite.log)
+
+Bài tập có AI hỗ trợ triển khai. Các link dưới đây tương ứng sáu ô DoD G2. Mở bằng chứng chính trên GitHub, nhấn phím Y để cố định commit rồi sao chép URL vào ô cùng số trên roadmap.
+
+| DoD | Bằng chứng chính | Đối chiếu |
+|---|---|---|
+| 1 · Cấu trúc Skill | [Thư mục test-case-writer](.agents/skills/test-case-writer) | [Trace Codex S01](evidence/g2/s01-t03/native.json) |
+| 2 · Ba tầng | [Báo cáo loading](evidence/g2/release/loading.md) | [Trace S02](evidence/g2/s02/strict.jsonl) |
+| 3 · Trigger và outcome | [Kết quả từng ca](evidence/g2/release/metrics.md) | [20 prompt](eval/g2-routing.jsonl), [baseline S03](evidence/g2/s03/report.md), [raw](evidence/g2/release/final.jsonl) |
+| 4 · Phân quyền | [Bảng quyền](evidence/g2/release/permissions.md) | [Validator](.agents/skills/test-case-writer/scripts/check.mjs) |
+| 5 · Workflow và retry | [SKILL.md](.agents/skills/test-case-writer/SKILL.md) | [Log lỗi, sửa và dừng](evidence/g2/release/safety.log) |
+| 6 · Vòng đời | [Changelog](.agents/skills/test-case-writer/CHANGELOG.md) | [Release evaluation](evidence/g2/release/report.md) |
+
+### Xác minh offline
+
+Dùng Node 24 tại root repo, không cần cài package hay gọi model để chấm lại.
+
+~~~sh
+node --test test/g2-boundaries.test.js
+node evidence/g2/release/replay.mjs
+node evidence/g2/release/score.mjs
+node evidence/g2/s03/score.mjs
+~~~
+
+
 Mini app phân loại báo lỗi tiếng Việt bằng Ollama, kiểm tra JSON và lưu ticket qua HTTP API vào SQLite. P01 xây dựng luồng xử lý. P02 đo độ chính xác của prompt. P03 kiểm tra khả năng chống chỉ dẫn giả và xác định lớp bảo vệ nào thực sự can thiệp.
 
 **[Kiến thức và tiến độ theo roadmap](KNOWLEDGE.md)** · [Hướng dẫn P01](P01_LEARNING_GUIDE.md) · [Hướng dẫn P02](P02_LEARNING_GUIDE.md) · [Hướng dẫn P03](P03_LEARNING_GUIDE.md)

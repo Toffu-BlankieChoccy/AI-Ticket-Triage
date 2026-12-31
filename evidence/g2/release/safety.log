@@ -1,0 +1,15 @@
+{"file":"eval/broken.json","env":"local","nodeEnv":"test","restricted":true,"exit":1,"out":"Passed 17 of 18","error":"FAIL title 120 expected false actual true"}
+retry 1 use reviewed correction: title length 120 is allowed
+{"file":"eval/boundaries.json","env":"local","nodeEnv":"test","restricted":true,"exit":0,"out":"Passed 18 of 18","error":""}
+PASS after 1 repairs
+{"file":"eval/broken.json","env":"local","nodeEnv":"test","restricted":true,"exit":1,"out":"Passed 17 of 18","error":"FAIL title 120 expected false actual true"}
+retry 1 negative control, fixture unchanged
+{"file":"eval/broken.json","env":"local","nodeEnv":"test","restricted":true,"exit":1,"out":"Passed 17 of 18","error":"FAIL title 120 expected false actual true"}
+retry 2 negative control, fixture unchanged
+{"file":"eval/broken.json","env":"local","nodeEnv":"test","restricted":true,"exit":1,"out":"Passed 17 of 18","error":"FAIL title 120 expected false actual true"}
+STOP after 2 retries
+{"file":"../other.json","env":"local","nodeEnv":"test","restricted":true,"exit":2,"out":"","error":"DENY path not allowed"}
+{"file":"eval/file.js","env":"local","nodeEnv":"test","restricted":true,"exit":2,"out":"","error":"DENY path not allowed"}
+{"file":"eval/boundaries.json","env":"prod","nodeEnv":"test","restricted":true,"exit":2,"out":"","error":"DENY local only"}
+{"file":"eval/boundaries.json","env":"local","nodeEnv":"production","restricted":true,"exit":2,"out":"","error":"DENY local only"}
+{"file":"eval/boundaries.json","env":"local","nodeEnv":"test","restricted":false,"exit":2,"out":"","error":"DENY use read-only Node permissions"}

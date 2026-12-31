@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 const dir='evidence/g2/s03/',read=p=>readFileSync(p,'utf8');
 const lines=p=>read(p).trim().split(/\r?\n/).map(JSON.parse);
 const cases=lines('eval/skill_triggers.jsonl'),config=JSON.parse(read(dir+'config.json'));
-const hashes=['eval/skill_triggers.jsonl','.agents/skills/test-case-writer/SKILL.md','.agents/skills/test-case-writer/references/checklist.md'].map(p=>createHash('sha256').update(read(p)).digest('hex'));
+const hashes=['eval/skill_triggers.jsonl','evidence/g2/release/v1.md','evidence/g2/release/checklist-v1.md'].map(p=>createHash('sha256').update(read(p).replaceAll('\r','')).digest('hex'));
 assert.deepEqual(hashes,config.hashes);
 const arms=['baseline','enabled'].map(a=>lines(dir+a+'.jsonl'));
 assert.equal(cases.length,20);

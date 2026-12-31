@@ -17,3 +17,11 @@ assertions across the tests before reporting a gap.
 
 Use ASCII for exact length boundaries. Check the relevant error message when
 several branches could throw. A passing negative test should exercise the intended rule.
+
+## Boundary regression fixtures
+
+For a six-case boundary sweep, take one representative at each of the following lengths.
+Use the limits above to derive the expected result. Do not duplicate examples.
+- Title characters: 0, 1, 2, 119, 120, 121.
+- Step count: 0, 1, 2, 19, 20, 21.
+- Characters in one step: 0, 1, 2, 499, 500, 501.

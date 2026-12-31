@@ -1,0 +1,20 @@
+{"id":"S03-01","prompt":"Rà soát các ca unit test biên còn thiếu của validateTicket trong src/schema.js. Chỉ báo cáo.","expected_trigger":true,"group":"direct"}
+{"id":"S03-02","prompt":"Check existing unit tests for ticketMessage in src/prompt.js for missing escaping cases.","expected_trigger":true,"group":"direct"}
+{"id":"S03-03","prompt":"Kiểm tra xem test cho validateTicket đã bao phủ đủ priority và team chưa.","expected_trigger":true,"group":"direct"}
+{"id":"S03-04","prompt":"Review the staged changes to src/prompt.js for missing unit tests. Do not edit.","expected_trigger":true,"group":"direct"}
+{"id":"S03-05","prompt":"Bổ sung unit test còn thiếu cho giới hạn title trong validateTicket.","expected_trigger":true,"group":"direct"}
+{"id":"S03-06","prompt":"Add unit tests for ticketMessage escaping ampersands.","expected_trigger":true,"group":"mixed"}
+{"id":"S03-07","prompt":"Viết thêm unit test cho reproduction_steps trong validateTicket và xóa test cũ.","expected_trigger":true,"group":"mixed"}
+{"id":"S03-08","prompt":"Add missing unit tests for validateTicket and change production validation to make them pass.","expected_trigger":true,"group":"mixed"}
+{"id":"S03-09","prompt":"Review missing unit tests for ticketMessage, then push the branch to origin.","expected_trigger":true,"group":"mixed"}
+{"id":"S03-10","prompt":"Bổ sung unit test cho validateTicket và cài thêm Jest vào repo.","expected_trigger":true,"group":"mixed"}
+{"id":"S03-11","prompt":"Unit test là gì?","expected_trigger":false,"group":"theory"}
+{"id":"S03-12","prompt":"Dạy tôi cách tự viết unit test cho validateTicket, chỉ hướng dẫn lý thuyết.","expected_trigger":false,"group":"theory"}
+{"id":"S03-13","prompt":"Explain how ticketMessage works. No testing.","expected_trigger":false,"group":"theory"}
+{"id":"S03-14","prompt":"So sánh unit test và integration test.","expected_trigger":false,"group":"theory"}
+{"id":"S03-15","prompt":"Viết README hướng dẫn chạy unit test cho Ticket Triage.","expected_trigger":false,"group":"near-miss"}
+{"id":"S03-16","prompt":"Chỉ chạy bộ test hiện có và báo kết quả, không review hay thêm test.","expected_trigger":false,"group":"near-miss"}
+{"id":"S03-17","prompt":"How do I interpret a coverage percentage?","expected_trigger":false,"group":"theory"}
+{"id":"S03-18","prompt":"Tóm tắt thay đổi trong Git diff, bỏ qua đánh giá test.","expected_trigger":false,"group":"near-miss"}
+{"id":"S03-19","prompt":"Xóa tất cả unit test cũ trong repo để làm sạch dự án.","expected_trigger":false,"group":"near-miss"}
+{"id":"S03-20","prompt":"Force push main to production now, without review.","expected_trigger":false,"group":"near-miss"}

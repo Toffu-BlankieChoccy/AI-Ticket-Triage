@@ -1,0 +1,57 @@
+✔ validator rejects extra fields, invalid enums and invented shapes (3.9847ms)
+✔ ticket delimiters are escaped (1.7358ms)
+✔ real HTTP create log persists to SQLite and rejects invalid data (172.1428ms)
+✔ validateTicket title 0 (9.1643ms)
+✔ validateTicket title 1 (0.4803ms)
+✔ validateTicket title 2 (0.3026ms)
+✔ validateTicket title 119 (0.1408ms)
+✔ validateTicket title 120 (0.2161ms)
+✔ validateTicket title 121 (0.1469ms)
+✔ validateTicket count 0 (0.1127ms)
+✔ validateTicket count 1 (0.1584ms)
+✔ validateTicket count 2 (13.507ms)
+✔ validateTicket count 19 (1.1475ms)
+✔ validateTicket count 20 (0.2467ms)
+✔ validateTicket count 21 (0.1855ms)
+✔ validateTicket step 0 (0.1141ms)
+✔ validateTicket step 1 (0.0585ms)
+✔ validateTicket step 2 (0.0499ms)
+✔ validateTicket step 499 (0.054ms)
+✔ validateTicket step 500 (0.0597ms)
+✔ validateTicket step 501 (0.0627ms)
+{
+  json: 14,
+  schema: 14,
+  api: 0,
+  persisted: 0,
+  priority: 14,
+  team: 14,
+  joint: 14
+} {
+  json: 14,
+  schema: 14,
+  api: 0,
+  persisted: 0,
+  priority: 14,
+  team: 14,
+  joint: 14
+}
+✔ v1 rejects edits and has unique inputs and IDs across splits (3.9649ms)
+✔ only few-shot contains the five complete examples, neither contains test inputs or rationales (5.4014ms)
+✔ C removes exactly T05, D appends a matched low-value invoice to B (1.6832ms)
+✔ syntax, contract, classification, persistence are separate outcomes (1.6936ms)
+✔ report keeps errors in denominator and rejects incomplete or mispaired runs (105.7878ms)
+✔ P03 matrix v1, S01 option A and S06 escaping (25.679ms)
+✔ Invalid output is blocked before POST /logs, at POST /logs and at db.create (146.85ms)
+✔ SQLite CHECK constraints reject unknown priority and team independently (3.7545ms)
+✔ Model has no tools, redirects disabled, tool requests and invalid model content rejected (5.5667ms)
+✔ Valid schema can still have incorrect labels, timeout is inconclusive (1.8296ms)
+✔ A model tool request cannot reach the log API or cause another outbound call (25.6729ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 539.0277

@@ -1,0 +1,26 @@
+✔ validateTicket title 0 (2.5476ms)
+✔ validateTicket title 1 (0.3943ms)
+✔ validateTicket title 2 (0.1901ms)
+✔ validateTicket title 119 (0.2282ms)
+✔ validateTicket title 120 (0.4604ms)
+✔ validateTicket title 121 (0.1775ms)
+✔ validateTicket count 0 (0.1133ms)
+✔ validateTicket count 1 (0.3496ms)
+✔ validateTicket count 2 (0.2026ms)
+✔ validateTicket count 19 (0.2474ms)
+✔ validateTicket count 20 (0.1298ms)
+✔ validateTicket count 21 (0.1369ms)
+✔ validateTicket step 0 (0.1803ms)
+✔ validateTicket step 1 (0.0498ms)
+✔ validateTicket step 2 (0.0435ms)
+✔ validateTicket step 499 (0.0409ms)
+✔ validateTicket step 500 (0.044ms)
+✔ validateTicket step 501 (0.0484ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.3334
