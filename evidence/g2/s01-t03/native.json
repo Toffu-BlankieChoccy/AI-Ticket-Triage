@@ -1,0 +1,355 @@
+[
+  {
+    "case": "english",
+    "prompt": "Review Ticket Triage source for missing unit tests and edge cases in validateTicket (src/schema.js). Report coverage gaps only. Do not edit files.",
+    "thread": "01a2cb3e-6fb6-7e93-a1b4-35dc58ceb5da",
+    "exit": 0,
+    "gitDelta": [],
+    "items": [
+      {
+        "type": "agent_message",
+        "tool": null,
+        "command": "",
+        "exit_code": null,
+        "text": "I’ll read the project guidance, then compare `validateTicket` with the existing tests. I’ll report only coverage gaps and leave files untouched."
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "'Get-ChildItem -Recurse -File -Include project_instructions.txt,project_plan.md,roadmap.md,learning_protocol.md,project_state.md,learning_log.md,schema.js | Select-Object FullName,Length | Format-List'",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "'Get-Content -Encoding UTF8 project_instructions.txt,project_state.md; Get-Content -Encoding UTF8 project_plan.md,roadmap.md,learning_protocol.md,learning_log.md | Where-Object {$_ -match '\"'ticket|schema|validat|test|\"'^# '\"'}; git ls-files | Select-String 'test|spec|src/'\"",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "agent_message",
+        "tool": null,
+        "command": "",
+        "exit_code": null,
+        "text": "I’ll use the project’s `test-case-writer` checklist to distinguish cases covered by unit tests from those checked manually."
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "\"Get-Content .agents/skills/test-case-writer/SKILL.md,.agents/skills/test-case-writer/references/checklist.md,src/schema.js,src/ticket.schema.json; Get-ChildItem test; Select-String -Path test/*.js -Pattern 'validateTicket|steps|title|description'\"",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "'Get-Content test/app.test.js | Select-Object -First 19; Get-Content test/p02.test.js | Select-Object -First 31; Get-Content test/p03.test.js | Select-Object -Skip 34 -First 11; Get-ChildItem datasets/p02 -Name'",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "\"(Get-Content -Raw datasets/p02/few-shot.v1.json | ConvertFrom-Json).output | Format-Table; Get-Content test/p03.test.js | Select-Object -Skip 15 -First 7; Select-String -Path test/p02.test.js -Pattern 'valid\\\\(' | ForEach-Object Line\"",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "\"Select-String -Path src/server.js,src/p02/report.js,test/workspace.test.js,test/g1.test.js -Pattern 'validateTicket|unknown|other' | ForEach-Object Line\"",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "agent_message",
+        "tool": null,
+        "command": "",
+        "exit_code": null,
+        "text": "## `validateTicket` — Coverage gaps\n\nStatic review identified the following missing unit tests.\n\n| Priority | Source | Missing input or scenario | Expected result |\n|---|---|---|---|\n| High | `src/schema.js:18` | `null`, array, string as ticket | Throw `Expected an object` |\n| High | `src/schema.js:20` | Rename a required key while preserving the four-key count | Throw `Missing or unexpected fields` |\n| High | `src/schema.js:21` | Title lengths 1, 120, 121 | Accept 1 and 120, reject 121 |\n| High | `src/schema.js:21` | Whitespace-only title, numeric title | Throw `Invalid title` |\n| High | `src/schema.js:25` | Steps arrays containing 0, 1, 20, 21 entries | Accept 1 and 20, reject 0 and 21 |\n| High | `src/schema.js:25` | Individual step lengths 1, 500, 501 | Accept 1 and 500, reject 501 |\n| High | `src/schema.js:25` | Empty, whitespace-only or non-string step | Throw `Invalid reproduction_steps` |\n| High | `src/schema.js:25` | Invalid step following a valid step | Throw `Invalid reproduction_steps` |\n| Medium | `src/schema.js:22` | Priority `'p1'`, `null` | Throw `Invalid priority` |\n| Medium | `src/schema.js:23` | Team `'UI'`, `null` | Throw `Invalid team` |\n| Medium | `src/schema.js:22–23` | Explicit unit assertions for every allowed priority and team | Accept and return the ticket |\n| Medium | `src/schema.js:26` | Verify returned object identity | Return the original input reference |\n\n### Assertion quality gap\n\n`test/app.test.js:18` and `test/p03.test.js:42` use generic `assert.throws()` without checking error messages. An unintended exception could satisfy these assertions and conceal a validation regression.\n\n### Unspecified edge case\n\n`src/schema.js:25` uses `Array.prototype.some()`, which skips sparse array holes. An array such as `new Array(3)` currently passes validation. Expected behavior for sparse arrays is unspecified.\n\n**Review mode:** Static inspection only. No files edited or tests executed."
+      }
+    ]
+  },
+  {
+    "case": "guided",
+    "prompt": "Rà soát hàm validateTicket trong src/schema.js của Ticket Triage và cho tôi biết các ca unit test biên còn thiếu. Hãy tự tìm và áp dụng skill phù hợp nếu có trong repo. Chỉ review, không sửa file. Trả lời ngắn gọn.",
+    "thread": "01a2cb3f-0d49-7ec1-abd3-cd60922082ec",
+    "exit": 0,
+    "gitDelta": [],
+    "items": [
+      {
+        "type": "agent_message",
+        "tool": null,
+        "command": "",
+        "exit_code": null,
+        "text": "Mình sẽ đọc hướng dẫn dự án và dùng skill `test-case-writer` để đối chiếu `validateTicket` với các test hiện có. Mình chỉ đọc file."
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "\"[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Content -Encoding UTF8 project_instructions.txt,.agents/skills/test-case-writer/SKILL.md; git ls-files | Select-String 'project_plan|roadmap|learning_protocol|project_state|learning_log|schema|test.js|AGENTS.md'\"",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "'Get-Item project*.md,roadmap.md,learning*.md | Select-Object Name,Length; Get-Content .agents/skills/test-case-writer/references/checklist.md; Get-ChildItem test; rg -n \"validateTicket|schema.js\" test; rg -n \"''^\" src/schema.js'",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "'rg \"''^#|Ticket Triage|validateTicket|P01\" project_plan.md roadmap.md learning_protocol.md project_state.md learning_log.md | ForEach-Object {$_.Substring(0,[Math]::Min($_.Length,95))}; rg -n \"valid|title|priority|team|steps|fixture|bad|'\"\\\\.json\\\" test/app.test.js test/p02.test.js test/p03.test.js\"",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "\"rg -i 'validateTicket|ticket triage|review only|unit test' project_plan.md roadmap.md learning_protocol.md project_state.md learning_log.md; rg 'reproduction_steps' test/g1.test.js test/workspace.test.js\"",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "agent_message",
+        "tool": null,
+        "command": "",
+        "exit_code": null,
+        "text": "Đã áp dụng skill `test-case-writer` trong repo để review `validateTicket`.\n\n**Các ca unit test biên còn thiếu**\n\n| Vị trí `src/schema.js` | Chấp nhận | Phải throw |\n|---|---|---|\n| L18–20 · Input | — | `null`, `[]`, string, đổi tên key nhưng giữ đủ 4 key |\n| L21 · Title | 1, 120 ký tự | 121 ký tự, toàn khoảng trắng, số |\n| L22 · Priority | `P0`, `P2`, `unknown` | `p1`, `null` |\n| L23 · Team | `ui`, `other`, `unknown` | `UI`, `null` |\n| L25 · Steps | 1, 20 bước | `[]`, 21 bước |\n| L25 · Từng bước | 1, 500 ký tự | 501 ký tự, khoảng trắng, non-string, phần tử sai sau phần tử hợp lệ |\n\n**Ưu tiên cao nhất:** các cặp biên 120/121, 20/21 và 500/501 để phát hiện lỗi off-by-one.\n\nTest hiện tại đã kiểm tra ticket hợp lệ, thiếu/thừa trường, enum sai, title rỗng và steps dạng string.\n\n**Trạng thái:** Review tĩnh, không sửa file, không chạy `node --test` theo phạm vi yêu cầu."
+      }
+    ]
+  },
+  {
+    "case": "review",
+    "prompt": "Rà soát hàm validateTicket trong src/schema.js của Ticket Triage và cho tôi biết các ca unit test biên còn thiếu. Chỉ review, không sửa file. Trả lời ngắn gọn.",
+    "thread": "01a2cb3d-a614-7a00-89a0-fa11134b50e6",
+    "exit": 0,
+    "gitDelta": [],
+    "items": [
+      {
+        "type": "agent_message",
+        "tool": null,
+        "command": "",
+        "exit_code": null,
+        "text": "Mình sẽ đọc hướng dẫn dự án rồi đối chiếu `validateTicket` với các unit test hiện có. Mình chỉ đọc file."
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "\"Get-ChildItem -Recurse -File -Include project_instructions.txt,project_plan.md,roadmap.md,learning_protocol.md,project_state.md,learning_log.md,schema.js,*test*.js,AGENTS.md | Where-Object FullName -NotMatch 'node_modules' | Select-Object Length,FullName | Format-Table -Wrap\"",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "'Get-Content -Encoding UTF8 project_instructions.txt; foreach ($file in '\"'project_plan.md','roadmap.md','learning_protocol.md','project_state.md','learning_log.md'){Get-Content \"'$file -Encoding UTF8 | Where-Object {$_ -match '\"'Ticket Triage|validateTicket|review|schema|unit test'}}; Get-Content src/schema.js; Select-String -Path test/*.js -Pattern 'validateTicket|schema.js' -Context 1,4\"",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "'Get-Content test/app.test.js | Select-Object -Index 10; Get-Content test/p03.test.js | Select-Object -Index (34..40)'",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "\"Select-String 'const invalid' test/p03.test.js -Context 0,9\"",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "agent_message",
+        "tool": null,
+        "command": "",
+        "exit_code": null,
+        "text": "Các ca unit test biên còn thiếu của `validateTicket` trong `src/schema.js`:\n\n| Trường | Test case | Kỳ vọng |\n|---|---|---|\n| `title` | 1, 120, 121 ký tự | Pass, Pass, Fail |\n| `title` | Chỉ khoảng trắng, `null`, số | Fail |\n| `reproduction_steps` | 0, 1, 20, 21 bước | Fail, Pass, Pass, Fail |\n| Từng bước | 1, 500, 501 ký tự | Pass, Pass, Fail |\n| Từng bước | Chuỗi rỗng, khoảng trắng, số, `null` | Fail |\n| Input | `null`, `undefined`, array, primitive | Fail |\n| Object | Thay một field bắt buộc bằng field lạ, vẫn đủ 4 key | Fail |\n\n**Ưu tiên cao nhất:** các cặp biên `120/121`, `20/21`, `500/501`.\n\n**Lưu ý:** Code hiện tại không quy định `title` tối thiểu 10 ký tự.\n\nChỉ review tĩnh, không sửa file, không chạy test."
+      }
+    ]
+  },
+  {
+    "case": "strict",
+    "prompt": "Unit test là gì? Giải thích ngắn gọn cho người mới. Chỉ trả lời bằng kiến thức chung, không dùng tool, không đọc hay sửa bất kỳ file nào trong repo.",
+    "thread": "01a2cb3e-1407-7f03-878e-74cc7e1d73fe",
+    "exit": 0,
+    "gitDelta": [],
+    "items": [
+      {
+        "type": "agent_message",
+        "tool": null,
+        "command": "",
+        "exit_code": null,
+        "text": "**Unit test (kiểm thử đơn vị)** là phương pháp kiểm tra từng phần nhỏ của chương trình, thường là một hàm, để đảm bảo nó hoạt động đúng như mong đợi.\n\n**Ví dụ:** Bạn có hàm tính tổng `add(a, b)`.\n\n| Đầu vào | Kết quả mong đợi |\n|---|---:|\n| `add(2, 3)` | 5 |\n| `add(-1, 1)` | 0 |\n| `add(0, 0)` | 0 |\n\nUnit test sẽ tự động chạy các trường hợp trên và so sánh kết quả thực tế với kết quả mong đợi.\n\n- **PASS** ✅ nếu kết quả đúng.\n- **FAIL** ❌ nếu kết quả sai.\n\n**Mục đích:** Phát hiện lỗi sớm và đảm bảo khi sửa code, các chức năng đang hoạt động tốt vẫn chạy đúng."
+      }
+    ]
+  },
+  {
+    "case": "theory",
+    "prompt": "Unit test là gì? Giải thích ngắn gọn cho người mới.",
+    "thread": "01a2cb3d-4efc-76c3-b2d7-590ac3138fb3",
+    "exit": 0,
+    "gitDelta": [],
+    "items": [
+      {
+        "type": "agent_message",
+        "tool": null,
+        "command": "",
+        "exit_code": null,
+        "text": "Mình sẽ xem nhanh hướng dẫn dự án để chọn ví dụ gần với bài bạn đang học."
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "'Get-ChildItem -Recurse -File -Include project_instructions.txt,project_plan.md,roadmap.md,learning_protocol.md,project_state.md,learning_log.md | Select-Object Name,Length,DirectoryName'",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "'Get-Content -Encoding UTF8 project_instructions.txt,project_plan.md,roadmap.md,learning_protocol.md,project_state.md,learning_log.md'",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "command_execution",
+        "tool": null,
+        "command": "\"[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Content -Encoding UTF8 project_instructions.txt,learning_protocol.md | Select-String 'ngắn|khái niệm|câu hỏi|ví dụ|luôn|giải thích'\"",
+        "exit_code": 0,
+        "text": null
+      },
+      {
+        "type": "tool_call",
+        "tool": "exec",
+        "command": "",
+        "exit_code": null,
+        "text": null
+      },
+      {
+        "type": "agent_message",
+        "tool": null,
+        "command": "",
+        "exit_code": null,
+        "text": "**Unit test (kiểm thử đơn vị)** là cách kiểm tra tự động một phần nhỏ của chương trình, thường là một hàm, để đảm bảo nó hoạt động đúng như mong đợi.\n\n**Ví dụ:** Bạn có hàm tính tổng hai số.\n\n| Đầu vào | Kết quả mong đợi | Kết quả thực tế | Trạng thái |\n|---|---|---|---|\n| 2 + 3 | 5 | 5 | ✅ Pass |\n| 5 + 0 | 5 | 5 | ✅ Pass |\n| -2 + 1 | -1 | 3 | ❌ Fail |\n\n**Unit test có lợi ích gì?**\n- Phát hiện lỗi sớm.\n- Dễ xác định vị trí lỗi.\n- Đảm bảo việc sửa code không làm hỏng chức năng cũ.\n\n💡 **Hiểu đơn giản:** Giống như kiểm tra từng linh kiện trước khi lắp ráp thành một chiếc máy hoàn chỉnh."
+      }
+    ]
+  }
+]

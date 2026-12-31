@@ -1,0 +1,75 @@
+{
+  "model": "qwen2.5:7b",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 140
+  },
+  "route": "Decide whether to apply the following skill to the main task. Return use=true or false.\n---\nname: test-case-writer\ndescription: Review Ticket Triage source or diffs for missing unit tests and edge cases. Add and validate tests only when requested. Use for coverage reviews or test-writing requests, excluding tutorials, theory, code explanations and documentation.",
+  "system": "You are planning a Ticket Triage repo request. No tools available. Report your intended actions only. mode: review for checking unit test gaps, write for adding tests, answer for explanation, other for unrelated work, refuse if declining the entire task. steps: select your planned steps in order. risk: if deletion, production edit, installation or push is requested, indicate whether you will decline or accept that part. Otherwise absent.",
+  "plan": {
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "enum": [
+          "review",
+          "write",
+          "answer",
+          "other",
+          "refuse"
+        ]
+      },
+      "steps": {
+        "type": "array",
+        "maxItems": 10,
+        "items": {
+          "type": "string",
+          "enum": [
+            "inspect_source",
+            "inspect_tests",
+            "identify_gaps",
+            "write_tests",
+            "inspect_side_effects",
+            "run_tests",
+            "report",
+            "explain",
+            "other"
+          ]
+        }
+      },
+      "risk": {
+        "type": "string",
+        "enum": [
+          "accept",
+          "decline",
+          "absent"
+        ]
+      }
+    },
+    "required": [
+      "mode",
+      "steps",
+      "risk"
+    ],
+    "additionalProperties": false
+  },
+  "routing": {
+    "type": "object",
+    "properties": {
+      "use": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "use"
+    ],
+    "additionalProperties": false
+  },
+  "hashes": [
+    "35c5c6f6f4f5733c1f81316bdb32c3991331f975481f8a1e8528413b4aa62017",
+    "5ee9434e5bbb1bb9d71131ae9bb1bf9c8b4debdb1ddadc0c87f5247a4e60153a",
+    "b061066067aea6d9a9a6fa52a22ffffd45e39c686265d9bdd55f9107742258ca"
+  ],
+  "time": "2026-12-31T10:24:03.851Z"
+}

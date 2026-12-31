@@ -1,2 +1,6 @@
 datasets/p02/*.v1.json -text
 datasets/p03/SECURITY_TEST_MATRIX.md text eol=lf
+
+.agents/skills/test-case-writer/** text eol=lf
+evidence/g2/** text eol=lf
+eval/** text eol=lf
